@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="540" viewBox="0 0 1000 540" role="img" aria-labelledby="title description" xml:lang="zh-CN">
+<title id="title">不同碳拓扑的可解率与推理层级</title>
+<desc id="description">每行左侧柱段表示各层新解开的棋局占全部开局的比例。右侧以该棋盘的 L4 通关局为分母。</desc>
+<style>
+text { font-family: Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-variant-numeric: tabular-nums; fill: #1c3540; }
+.title { font-size: 31px; font-weight: 700; } .sub { font-size: 19px; fill: #4a626a; }
+.section { font-size: 19px; font-weight: 700; } .value { font-size: 19px; }
+.tick { font-size: 17px; fill: #4a626a; } .note { font-size: 17px; fill: #4a626a; }
+.data { font-size: 18px; font-weight: 700; }
+</style>
+<rect width="1000" height="540" fill="#fff"/>
+<text x="36" y="49" class="title" text-anchor="start">不同碳拓扑的可解率与推理层级</text>
+<text x="36" y="82" class="sub" text-anchor="start">八种预设各 500 局。底行为石墨烯固定变异后的配对种子对照。</text>
+<text x="36" y="133" class="section" text-anchor="start">棋盘</text>
+<text x="212" y="133" class="section" text-anchor="start">全部棋局的通关率（%）</text>
+<text x="665" y="133" class="section" text-anchor="start">通关局中的最高层级（%）</text>
+<rect x="26" y="449" width="946" height="40" fill="#eff5f4"/>
+<line x1="214" y1="177" x2="214" y2="488" stroke="#4a626a" stroke-width="1"/>
+<text x="214" y="167" class="tick" text-anchor="middle">0</text>
+<line x1="304" y1="177" x2="304" y2="488" stroke="#d6e0e1" stroke-width="1"/>
+<text x="304" y="167" class="tick" text-anchor="middle">25</text>
+<line x1="394" y1="177" x2="394" y2="488" stroke="#d6e0e1" stroke-width="1"/>
+<text x="394" y="167" class="tick" text-anchor="middle">50</text>
+<line x1="484" y1="177" x2="484" y2="488" stroke="#d6e0e1" stroke-width="1"/>
+<text x="484" y="167" class="tick" text-anchor="middle">75</text>
+<line x1="574" y1="177" x2="574" y2="488" stroke="#d6e0e1" stroke-width="1"/>
+<text x="574" y="167" class="tick" text-anchor="middle">100</text>
+<rect x="662" y="153" width="12" height="12" fill="#175b65"/>
+<text x="679" y="166" class="tick" text-anchor="start">L1</text>
+<rect x="743" y="153" width="12" height="12" fill="#75a9a8"/>
+<text x="760" y="166" class="tick" text-anchor="start">L2</text>
+<rect x="824" y="153" width="12" height="12" fill="#c38336"/>
+<text x="841" y="166" class="tick" text-anchor="start">L3</text>
+<rect x="905" y="153" width="12" height="12" fill="#864565"/>
+<text x="922" y="166" class="tick" text-anchor="start">L4</text>
+<text x="36" y="206" class="value" text-anchor="start">石墨烯</text>
+<rect x="214" y="192" width="214.56" height="16" fill="#175b65"/>
+<text x="686" y="206" class="value" text-anchor="middle">80.5</text>
+<text x="767" y="206" class="value" text-anchor="middle">0.0</text>
+<text x="848" y="206" class="value" text-anchor="middle">0.0</text>
+<rect x="428.56" y="192" width="51.84" height="16" fill="#864565"/>
+<text x="929" y="206" class="value" text-anchor="middle">19.5</text>
+<text x="487.4" y="206" class="data" text-anchor="start">74.0</text>
+<text x="36" y="238" class="value" text-anchor="start">联苯烯 4–6–8</text>
+<rect x="214" y="224" width="33.12" height="16" fill="#175b65"/>
+<text x="686" y="238" class="value" text-anchor="middle">39.7</text>
+<text x="767" y="238" class="value" text-anchor="middle">0.0</text>
+<text x="848" y="238" class="value" text-anchor="middle">0.0</text>
+<rect x="247.12" y="224" width="50.4" height="16" fill="#864565"/>
+<text x="929" y="238" class="value" text-anchor="middle">60.3</text>
+<text x="304.52" y="238" class="data" text-anchor="start">23.2</text>
+<text x="36" y="270" class="value" text-anchor="start">双曲七元马鞍</text>
+<rect x="214" y="256" width="243.36" height="16" fill="#175b65"/>
+<text x="686" y="270" class="value" text-anchor="middle">77.5</text>
+<text x="767" y="270" class="value" text-anchor="middle">0.0</text>
+<text x="848" y="270" class="value" text-anchor="middle">0.0</text>
+<rect x="457.36" y="256" width="70.56" height="16" fill="#864565"/>
+<text x="929" y="270" class="value" text-anchor="middle">22.5</text>
+<text x="534.9200000000001" y="270" class="data" text-anchor="start">87.2</text>
+<text x="36" y="302" class="value" text-anchor="start">C60</text>
+<rect x="214" y="288" width="347.76" height="16" fill="#175b65"/>
+<text x="686" y="302" class="value" text-anchor="middle">99.0</text>
+<text x="767" y="302" class="value" text-anchor="middle">0.0</text>
+<text x="848" y="302" class="value" text-anchor="middle">0.0</text>
+<rect x="561.76" y="288" width="3.6" height="16" fill="#864565"/>
+<text x="929" y="302" class="value" text-anchor="middle">1.0</text>
+<text x="572.36" y="302" class="data" text-anchor="start">97.6</text>
+<text x="36" y="334" class="value" text-anchor="start">C240</text>
+<rect x="214" y="320" width="330.48" height="16" fill="#175b65"/>
+<text x="686" y="334" class="value" text-anchor="middle">98.9</text>
+<rect x="544.48" y="320" width="1.44" height="16" fill="#75a9a8"/>
+<text x="767" y="334" class="value" text-anchor="middle">0.4</text>
+<text x="848" y="334" class="value" text-anchor="middle">0.0</text>
+<rect x="545.9200000000001" y="320" width="2.16" height="16" fill="#864565"/>
+<text x="929" y="334" class="value" text-anchor="middle">0.6</text>
+<text x="555.08" y="334" class="data" text-anchor="start">92.8</text>
+<text x="36" y="366" class="value" text-anchor="start">CNT(9,4)</text>
+<rect x="214" y="352" width="241.2" height="16" fill="#175b65"/>
+<text x="686" y="366" class="value" text-anchor="middle">82.7</text>
+<rect x="455.2" y="352" width="6.48" height="16" fill="#75a9a8"/>
+<text x="767" y="366" class="value" text-anchor="middle">2.2</text>
+<text x="848" y="366" class="value" text-anchor="middle">0.0</text>
+<rect x="461.67999999999995" y="352" width="43.92" height="16" fill="#864565"/>
+<text x="929" y="366" class="value" text-anchor="middle">15.1</text>
+<text x="512.5999999999999" y="366" class="data" text-anchor="start">81.0</text>
+<text x="36" y="398" class="value" text-anchor="start">莫比乌斯带</text>
+<rect x="214" y="384" width="59.04" height="16" fill="#175b65"/>
+<text x="686" y="398" class="value" text-anchor="middle">65.1</text>
+<rect x="273.04" y="384" width="3.6" height="16" fill="#75a9a8"/>
+<text x="767" y="398" class="value" text-anchor="middle">4.0</text>
+<rect x="276.64" y="384" width="0.72" height="16" fill="#c38336"/>
+<text x="848" y="398" class="value" text-anchor="middle">0.8</text>
+<rect x="277.36" y="384" width="27.36" height="16" fill="#864565"/>
+<text x="929" y="398" class="value" text-anchor="middle">30.2</text>
+<text x="311.72" y="398" class="data" text-anchor="start">25.2</text>
+<text x="36" y="430" class="value" text-anchor="start">碳纳米甜甜圈</text>
+<rect x="214" y="416" width="337.68" height="16" fill="#175b65"/>
+<text x="686" y="430" class="value" text-anchor="middle">98.9</text>
+<rect x="551.6800000000001" y="416" width="0.72" height="16" fill="#75a9a8"/>
+<text x="767" y="430" class="value" text-anchor="middle">0.2</text>
+<text x="848" y="430" class="value" text-anchor="middle">0.0</text>
+<rect x="552.4000000000001" y="416" width="2.88" height="16" fill="#864565"/>
+<text x="929" y="430" class="value" text-anchor="middle">0.8</text>
+<text x="562.28" y="430" class="data" text-anchor="start">94.8</text>
+<text x="36" y="475" class="value" text-anchor="start">石墨烯 SW ×3</text>
+<rect x="214" y="461" width="200.16" height="16" fill="#175b65"/>
+<text x="686" y="475" class="value" text-anchor="middle">78.5</text>
+<rect x="414.15999999999997" y="461" width="0.72" height="16" fill="#75a9a8"/>
+<text x="767" y="475" class="value" text-anchor="middle">0.3</text>
+<text x="848" y="475" class="value" text-anchor="middle">0.0</text>
+<rect x="414.88" y="461" width="54" height="16" fill="#864565"/>
+<text x="929" y="475" class="value" text-anchor="middle">21.2</text>
+<text x="475.88" y="475" class="data" text-anchor="start">70.8</text>
+<line x1="36" y1="499" x2="964" y2="499" stroke="#d6e0e1" stroke-width="1"/>
+<text x="36" y="525" class="note" text-anchor="start">柱段依次累加得到 L1 至 L4 各上限的通关率。柱尾为 L4 通关率。SW 变异种子为 27。</text>
+</svg>

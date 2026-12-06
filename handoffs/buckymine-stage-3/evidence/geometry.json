@@ -1,0 +1,98 @@
+{
+  "geometryTotals": {
+    "cases": 567,
+    "triangles": 241848,
+    "triangleTests": 49262,
+    "intersections": 0
+  },
+  "categories": {
+    "atlas": {
+      "cases": 17,
+      "triangles": 6606,
+      "triangleTests": 2173,
+      "intersections": 0
+    },
+    "seeds": {
+      "cases": 5,
+      "triangles": 180,
+      "triangleTests": 228,
+      "intersections": 0
+    },
+    "classics": {
+      "cases": 8,
+      "triangles": 1284,
+      "triangleTests": 540,
+      "intersections": 0
+    },
+    "random": {
+      "cases": 156,
+      "triangles": 65028,
+      "triangleTests": 16776,
+      "intersections": 0
+    },
+    "sw-random": {
+      "cases": 156,
+      "triangles": 65028,
+      "triangleTests": 14867,
+      "intersections": 0
+    },
+    "sw-presets": {
+      "cases": 45,
+      "triangles": 17964,
+      "triangleTests": 3873,
+      "intersections": 0
+    },
+    "sw-classics": {
+      "cases": 24,
+      "triangles": 3852,
+      "triangleTests": 748,
+      "intersections": 0
+    },
+    "cnt": {
+      "cases": 52,
+      "triangles": 26766,
+      "triangleTests": 3534,
+      "intersections": 0
+    },
+    "endless-cnt": {
+      "cases": 52,
+      "triangles": 28374,
+      "triangleTests": 3600,
+      "intersections": 0
+    },
+    "sw-cnt": {
+      "cases": 52,
+      "triangles": 26766,
+      "triangleTests": 2923,
+      "intersections": 0
+    }
+  },
+  "noGuess": {
+    "random": {
+      "total": 468,
+      "verified": 468,
+      "maxAttempts": 16
+    },
+    "sw-random": {
+      "total": 156,
+      "verified": 156,
+      "maxAttempts": 9
+    },
+    "sw-presets": {
+      "total": 135,
+      "verified": 135,
+      "maxAttempts": 15
+    },
+    "sw-classics": {
+      "total": 72,
+      "verified": 72,
+      "maxAttempts": 13
+    },
+    "sw-cnt": {
+      "total": 52,
+      "verified": 52,
+      "maxAttempts": 3
+    }
+  },
+  "seconds": 4.89
+}

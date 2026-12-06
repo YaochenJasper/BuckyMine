@@ -1,0 +1,31 @@
+{
+  "pdf": "BuckyMine-课程大作业报告.pdf",
+  "sha256": "59ff21e152acfe6a200f565257588dd156c08d3ed0648f3fef5222fc5312fa54",
+  "bytes": 8545346,
+  "paper": "A4",
+  "pages": 9,
+  "producer": "Chromium 158 / Skia",
+  "visualReview": "All nine printed pages rendered with Poppler and checked individually for text, images, tables, margins and running page numbers.",
+  "sections": [
+    "项目概览和六项作者信息",
+    "结构与图模型",
+    "算法与证明",
+    "无尽模式",
+    "实验一 · 消融",
+    "实验二 · 拓扑",
+    "实验三 · 密度",
+    "运行与复现",
+    "局限、协作与来源"
+  ],
+  "checks": [
+    "All six front-page placeholders present.",
+    "All three benchmark figures visually matched the corresponding result tables.",
+    "All nine pages contain extractable Chinese body text and the expected page number.",
+    "All pictures and tables lie within their individual pages; no clipped text or detached headings."
+  ],
+  "markdownSha256": "431d4086a41135aba54d250f7932c7daccf1a51b5b10f9b2e8b684cd57344d68",
+  "independentPageRenderingDpi": [
+    105,
+    120
+  ]
+}

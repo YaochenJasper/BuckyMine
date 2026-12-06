@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta data-game-entry http-equiv="refresh" content="0; url=./dist/index.html" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0f13" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%230d0f13'/%3E%3Cpath d='m20 5 13 7.5v15L20 35 7 27.5v-15zm0 0v15m13 7.5L20 20 7 27.5' fill='none' stroke='%23ff5a36' stroke-width='2.2'/%3E%3C/svg%3E" />
+    <title>BuckyMine · 碳环扫雷</title>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="i-carbon" viewBox="0 0 24 24"><path d="m12 2 8.7 5v10L12 22l-8.7-5V7zm0 0v10m8.7 5L12 12l-8.7 5"/></symbol>
+      <symbol id="i-atlas" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1"/><rect x="13.5" y="3.5" width="7" height="7" rx="1"/><rect x="3.5" y="13.5" width="7" height="7" rx="1"/><rect x="13.5" y="13.5" width="7" height="7" rx="1"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 0 5 6m0-6-5 6"/></symbol>
+      <symbol id="i-parameters" viewBox="0 0 24 24"><path d="M3 7h4m5 0h9M3 17h10m5 0h3"/><circle cx="9.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4 10a8.2 8.2 0 1 1 1.4 7.2M4 4v6h6"/></symbol>
+      <symbol id="i-shuffle" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 8h.1m4 4h.1m4 4h.1" stroke-width="2.8"/></symbol>
+      <symbol id="i-pointer" viewBox="0 0 24 24"><path d="m5.5 3.5 13 9.3-6.8 1.4-3.2 6.1z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V3l13 3-3.5 3.5 3.5 3-13-1.7"/></symbol>
+      <symbol id="i-hint" viewBox="0 0 24 24"><path d="M8.5 15.8c0-2.8-2.7-3.1-2.7-7a6.2 6.2 0 0 1 12.4 0c0 3.9-2.7 4.2-2.7 7zm.8 3.1h5.4m-4.2 2.8h3"/></symbol>
+      <symbol id="i-heatmap" viewBox="0 0 24 24"><path d="m12 2.8 8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><path d="m12 7.3 4.1 2.4v4.6L12 16.7l-4.1-2.4V9.7z"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="m7.5 4.5 12 7.5-12 7.5z"/></symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.5 5v14m7-14v14" stroke-width="2.6"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    </svg>
+    <main class="workspace" aria-label="BuckyMine 碳环扫雷">
+      <canvas id="cage" aria-label="三维碳环棋盘，拖动旋转，轻点环面排雷或标旗" aria-describedby="inspect"></canvas>
+      <span id="inspect" class="sr-only"></span>
+      <p id="webgl-error" role="alert" hidden>未能建立三维场景。请启用浏览器硬件加速后重新载入。</p>
+
+      <div class="hud">
+        <div class="wordmark"><svg class="icon" aria-hidden="true"><use href="#i-carbon"/></svg>BUCKYMINE</div>
+        <nav id="model" class="model-switch" aria-label="碳拓扑模型">
+          <button data-model="c60" aria-pressed="true" aria-label="C60 富勒烯">C60</button>
+          <button data-model="c240" aria-pressed="false" aria-label="C240 富勒烯">C240</button>
+          <button data-model="nanotube" aria-pressed="false">手性纳米管</button>
+          <button data-model="endless-graphene" aria-pressed="false">无限石墨烯</button>
+          <button data-model="endless-cnt" aria-pressed="false">生长纳米管</button>
+          <button id="open-atlas" class="atlas-trigger" aria-haspopup="dialog" aria-controls="atlas-gallery" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-atlas"/></svg>图谱库 <span class="atlas-count">(17)</span></button>
+          <button id="random-atlas" class="atlas-trigger" aria-label="🎲 随机奇观" title="随机探索 15 种有限结构与康威三价笼"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>随机奇观</button>
+        </nav>
+        <section class="specimen" aria-label="分子模型">
+          <h1 id="formula" class="formula"><span id="formula-symbol">C</span><sub id="formula-index">60</sub></h1>
+          <p id="shape-name">截角二十面体</p>
+          <div id="topology-counts" class="topology" aria-label="拓扑参数">
+            <span title="碳原子数">V <b id="vertices">60</b></span><i>·</i>
+            <span title="碳键数">E <b id="edges">90</b></span><i>·</i>
+            <span title="碳环数">F <b id="faces">32</b></span><i>·</i>
+            <span id="euler-note" title="欧拉示性数">χ = 2</span>
+          </div>
+          <div id="board-rings" class="ring-census" aria-label="环系计数"></div>
+          <div id="chiral-info" hidden>
+            <p id="properties"><span id="chiral-geometry"></span><span class="electronics"><i id="electronic-dot" aria-hidden="true"></i><span id="electronic-type"></span><span aria-hidden="true"> · </span><span id="band-gap"></span></span></p>
+            <button id="adjust-chiral" class="text-button" aria-controls="settings-panel" aria-expanded="false">调节 (n, m)<svg class="icon" aria-hidden="true"><use href="#i-parameters"/></svg></button>
+          </div>
+        </section>
+        <section class="telemetry" aria-label="对局数据">
+          <dl class="meters">
+            <div><dt id="meter-first">剩余雷数</dt><dd id="mines">06</dd></div>
+            <div><dt id="meter-second">用时</dt><dd id="clock">00:00</dd></div>
+            <div class="locate-meter"><dt id="meter-third">揭开进度</dt><dd><button id="locate" title="定位剩余未解前沿 (Space)" aria-label="定位剩余未解前沿" aria-keyshortcuts="Space"><span id="progress-count">0/26</span></button></dd></div>
+          </dl>
+          <div class="status"><span id="phase" data-phase="ready">待开局</span><span id="verification">无猜</span><span id="shield-count" hidden>护盾 ×0</span></div>
+        </section>
+        <div class="utilities">
+          <button id="sound" class="icon-button" aria-label="音效开关" aria-pressed="true" title="关闭音效"><svg class="icon" aria-hidden="true"><use id="sound-glyph" href="#i-volume"/></svg></button>
+          <button id="settings" class="icon-button" aria-label="参数面板" aria-controls="settings-panel" aria-expanded="false" title="参数面板"><svg class="icon" aria-hidden="true"><use href="#i-parameters"/></svg></button>
+        </div>
+      </div>
+
+      <dialog id="atlas-gallery" aria-labelledby="atlas-title">
+        <header class="atlas-header"><div><h2 id="atlas-title">碳拓扑图谱库</h2><p>17 种结构家族 <span>·</span> 52 种手性管</p></div><button id="close-atlas" class="icon-button" aria-label="关闭图谱库" autofocus><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+        <div class="atlas-tabs" role="tablist" aria-label="结构来源">
+          <button id="catalog-tab" role="tab" aria-controls="atlas-groups" aria-selected="true">图谱库 (17)</button>
+          <button id="studio-tab" role="tab" aria-controls="conway-studio" aria-selected="false" tabindex="-1">配方合成</button>
+        </div>
+        <div id="atlas-groups" class="atlas-groups" role="tabpanel" aria-labelledby="catalog-tab"></div>
+        <div id="conway-studio" role="tabpanel" aria-labelledby="studio-tab" hidden>
+          <div class="recipe-controls">
+            <fieldset><legend>柏拉图种子</legend><div id="recipe-seeds" class="recipe-buttons"></div></fieldset>
+            <fieldset><legend>追加算子</legend><div id="recipe-operators" class="recipe-buttons"></div>
+              <div class="recipe-edit"><span>新算子加在配方左侧</span><button id="recipe-undo">撤销</button><button id="recipe-clear">清空</button></div>
+            </fieldset>
+            <fieldset><legend>经典配方</legend><div id="recipe-classics" class="recipe-classics"></div></fieldset>
+            <button id="recipe-random" aria-label="🎲 随机碳笼"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg>随机碳笼</button>
+          </div>
+          <section class="recipe-preview" aria-label="合成结果">
+            <div class="recipe-heading"><div><span>当前配方</span><h3 id="recipe-code"></h3></div><span id="recipe-formula"></span></div>
+            <canvas id="recipe-portrait" role="img" aria-label="当前配方的三维网格缩略图"></canvas>
+            <dl id="recipe-counts" class="recipe-counts"></dl>
+            <div id="recipe-rings" class="ring-census" aria-label="合成环系"></div>
+            <p id="recipe-status" role="status"></p>
+            <button id="recipe-load">载入开局 <span aria-hidden="true">↗</span></button>
+          </section>
+        </div>
+      </dialog>
+
+      <aside id="settings-panel" class="drawer" aria-labelledby="settings-title" inert>
+        <div class="drawer-heading"><h2 id="settings-title">参数</h2><button id="close-settings" class="icon-button" aria-label="关闭参数面板"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+        <div class="drawer-body">
+          <div id="chiral-picker" hidden></div>
+          <div class="settings-rows">
+            <div class="setting" id="difficulty-setting"><span id="difficulty-label">难度</span>
+              <div id="difficulty" class="choices" role="group" aria-labelledby="difficulty-label">
+                <button data-level="light" aria-pressed="false">轻度</button><button data-level="standard" aria-pressed="true">标准</button><button data-level="hard" aria-pressed="false">困难</button>
+              </div>
+            </div>
+            <div class="setting" id="rules-setting"><span id="rules-label">布雷模式</span>
+              <div class="choices" role="group" aria-labelledby="rules-label">
+                <button id="rules-no-guess" aria-pressed="true" title="首击后验证布局可由逻辑推理通关">无猜</button><button id="rules-classic" aria-pressed="false">经典</button>
+              </div>
+            </div>
+            <div id="sw-control" hidden>
+              <div class="setting"><span id="sw-label">SW 键旋转</span><div class="choices" role="group" aria-labelledby="sw-label" aria-describedby="sw-detail">
+                <button data-sw="0" aria-pressed="true">0</button><button data-sw="1" aria-pressed="false">+1</button><button data-sw="3" aria-pressed="false">+3</button><button data-sw="5" aria-pressed="false">+5</button>
+              </div></div>
+              <p id="sw-detail">5-7 缺陷重排 · V/E/F/χ 守恒</p><p id="sw-error" role="status" hidden></p>
+            </div>
+            <div class="setting"><label for="seed">Seed</label>
+              <div class="seed-field"><input id="seed" type="text" inputmode="numeric" maxlength="10" spellcheck="false" aria-describedby="seed-error" title="输入 0 至 4294967295 的整数，按回车重开" /><button id="shuffle" class="icon-button" aria-label="随机种子并重开" title="随机种子并重开"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg></button><button id="replay-seed" title="使用当前种子重新开始本局">同种重玩</button></div>
+            </div>
+            <p id="seed-error" role="status" hidden>请输入 0 至 4294967295 的整数。</p>
+            <div class="record-row"><span><span id="record-first">最佳用时</span> <b id="record-best">—</b></span><span><span id="record-second">胜场</span> <b id="record-wins">0</b></span></div>
+          </div>
+          <nav id="examples" aria-label="演示样例"><span>演示样例</span>
+            <a href="#demo=c60-l3">C60 · L3 方程</a><a href="#demo=c240-heatmap">C240 · 热力图</a>
+            <a href="#demo=cnt-unroll">CNT(10,4) · 展开</a><a href="#demo=graphene-sw3">石墨烯 · SW ×3</a>
+          </nav>
+          <p class="instructions"><span id="camera-help">拖动旋转，滚轮或双指缩放。</span><span>点按揭环，右键或 Shift + 点按标旗。标齐邻雷后，点数字联动揭环。</span><span>H 切换热力图，空格定位未解前沿。</span></p>
+        </div>
+      </aside>
+
+      <div id="message-bar" class="toast" inert>
+        <div class="toast-body" role="status">
+          <div id="deduction" hidden>
+            <div class="reason-line"><span id="demo-beat" hidden></span><strong id="message-level" hidden></strong><strong id="record-badge" hidden>新纪录</strong><span id="message"></span></div>
+            <div id="equation" hidden></div>
+            <div id="hint-legend" class="legend" hidden><span id="source-key">依据环</span><span id="target-key">目标环</span></div>
+          </div>
+          <div id="risk-readout" hidden></div>
+          <div id="flag-conflict" hidden>当前标旗存在逻辑冲突，请核对旗位</div>
+        </div>
+        <button id="close-message" class="icon-button" aria-label="关闭提示"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div id="unroll-control" class="unroll-control" hidden>
+        <label for="unroll">3D 卷曲 <span>↔</span> 2D 展开</label><input id="unroll" type="range" min="0" max="100" step="1" value="0" /><output id="unroll-value" for="unroll">0%</output>
+        <span id="unroll-lock" hidden>SW 变异中 · 设为 0 恢复展开</span>
+      </div>
+      <nav class="dock" aria-label="棋盘操作">
+        <div class="tool-modes" role="group" aria-label="点按模式">
+          <button id="mode-reveal" aria-pressed="true" title="排雷模式"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg><span>排雷</span></button>
+          <button id="mode-flag" aria-pressed="false" title="标旗模式"><svg class="icon" aria-hidden="true"><use href="#i-flag"/></svg><span>标旗</span></button>
+        </div>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="hint" title="逻辑提示"><svg class="icon" aria-hidden="true"><use href="#i-hint"/></svg><span>提示</span></button>
+        <button id="heatmap" aria-pressed="false" aria-keyshortcuts="H" title="热力图 (H)"><svg class="icon" aria-hidden="true"><use href="#i-heatmap"/></svg><span>热力图</span></button>
+        <button id="demo" aria-pressed="false" title="演示逻辑排雷"><svg class="icon" aria-hidden="true"><use id="demo-glyph" href="#i-play"/></svg><span id="demo-label">AI 演示</span></button>
+        <span class="divider" aria-hidden="true"></span>
+        <button id="restart" title="生成新随机种子开始新局"><svg class="icon" aria-hidden="true"><use href="#i-reset"/></svg><span>新局</span></button>
+        <button id="parameters" aria-controls="settings-panel" aria-expanded="false" title="参数"><svg class="icon" aria-hidden="true"><use href="#i-parameters"/></svg><span>参数</span></button>
+      </nav>
+    </main>
+  </body>
+</html>

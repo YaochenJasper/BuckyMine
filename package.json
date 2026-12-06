@@ -1,0 +1,22 @@
+{
+  "name": "buckymine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -p tsconfig.core.json && tsc --noEmit && vite build",
+    "test": "vitest run",
+    "bench": "node --input-type=module -e \"import { runnerImport } from 'vite'; (await runnerImport('./benchmarks/run.ts')).module.run()\""
+  },
+  "dependencies": {
+    "three": "~0.184.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/three": "~0.184.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.1.0"
+  }
+}

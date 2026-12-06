@@ -1,0 +1,55 @@
+{
+  "startedAt": "2026-12-06T15:31:11+08:00",
+  "commands": [
+    {
+      "command": "npx tsc --noEmit",
+      "exitCode": 0,
+      "seconds": 2.201
+    },
+    {
+      "command": "npx tsc -p tsconfig.core.json --noEmit",
+      "exitCode": 0,
+      "seconds": 0.676
+    },
+    {
+      "command": "npm test",
+      "exitCode": 0,
+      "seconds": 9.179
+    },
+    {
+      "command": "npm run bench",
+      "exitCode": 0,
+      "seconds": 4.954
+    },
+    {
+      "command": "npm run build",
+      "exitCode": 0,
+      "seconds": 2.592
+    }
+  ],
+  "dist": {
+    "bytes": 740976,
+    "sha256": "eb4ba495ea7e689a3fea4b9325748abe5795b874b29fd345df60e3f9cba102a0"
+  },
+  "completedAt": "2026-12-06T15:31:30+08:00",
+  "tests": {
+    "passed": 507,
+    "failed": 0,
+    "files": 2,
+    "vitestSeconds": 8.77
+  },
+  "benchmark": {
+    "scriptSeconds": 4.54,
+    "classicMainBoards": 4000,
+    "classicControlBoards": 500,
+    "capsPerClassicBoard": 4,
+    "noGuessBoards": 1400
+  },
+  "freshInstall": {
+    "installation": "npm ci --offline from package-lock.json in a separate temporary project",
+    "node": "24.19.0",
+    "npm": "11.17.0",
+    "passedTests": 507,
+    "verified": "Per-seed classic outcomes and no-guess attempts matched. All nine graph/layout digests and final HTML bytes matched."
+  }
+}

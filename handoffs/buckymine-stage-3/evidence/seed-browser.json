@@ -1,0 +1,620 @@
+{
+  "dateUTC": "2026-12-06T07:32:39.856Z",
+  "browser": "158.0.8127.18",
+  "entry": "dist/index.html",
+  "sha256": "eb4ba495ea7e689a3fea4b9325748abe5795b874b29fd345df60e3f9cba102a0",
+  "viewport": [
+    1240,
+    800
+  ],
+  "offline": true,
+  "baseline": {
+    "endless-graphene": {
+      "seeds": [
+        "0",
+        "0",
+        "0"
+      ],
+      "summary": [
+        "320",
+        "320",
+        "320"
+      ],
+      "initialClues": [
+        "环 (0,0) · 0 枚邻雷",
+        "环 (0,-1) · 0 枚邻雷",
+        "环 (0,-2) · 0 枚邻雷",
+        "环 (0,-3) · 0 枚邻雷",
+        "环 (0,-2) · 0 枚邻雷",
+        "环 (-1,1) · 0 枚邻雷",
+        "环 (1,0) · 0 枚邻雷",
+        "环 (0,-1) · 0 枚邻雷",
+        "环 (0,-3) · 0 枚邻雷",
+        "环 (0,0) · 0 枚邻雷"
+      ],
+      "resetCluesUnchanged": true
+    },
+    "endless-cnt": {
+      "seeds": [
+        "0",
+        "0",
+        "0"
+      ],
+      "summary": [
+        "1",
+        "1",
+        "1"
+      ],
+      "initialClues": [
+        "环 (720,0) · 0 枚邻雷",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "环 (648,0) · 0 枚邻雷",
+        "环 (756,36) · 2 枚邻雷",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "左右拖动绕管旋转，上下拖动、滚轮或 W / S 升降。首击从催化基底展开。",
+        "环 (720,0) · 0 枚邻雷"
+      ],
+      "resetCluesUnchanged": true
+    }
+  },
+  "method": "Real canvas pointer at the official opening; checked every rendered graphene instance or tube panel/glyph against an independent pure-core board with the displayed seed. Digests encode sorted coordinate, clue and covered state.",
+  "modes": {
+    "endless-graphene": {
+      "initialAndTwoNewGames": [
+        {
+          "seed": 0,
+          "opening": "0,0",
+          "opened": 320,
+          "renderedCells": 551,
+          "numberedCells": 120,
+          "numberedExamples": [
+            [
+              "-1,-2",
+              1
+            ],
+            [
+              "-1,-3",
+              1
+            ],
+            [
+              "-1,-6",
+              1
+            ],
+            [
+              "-1,6",
+              1
+            ],
+            [
+              "-1,7",
+              1
+            ],
+            [
+              "-10,10",
+              1
+            ]
+          ],
+          "renderedGridSHA256": "89f7160b09ac2b4f21a7cff3b878e9e4a474291c0cc09dc90c96ae4fe40178f1",
+          "numberedCluesSHA256": "ee0f5b69257f5fddb99660931619544cb8fe96fd8bf4530a910e092961529aba"
+        },
+        {
+          "seed": 1597287794,
+          "opening": "0,0",
+          "opened": 68,
+          "renderedCells": 551,
+          "numberedCells": 43,
+          "numberedExamples": [
+            [
+              "-1,-1",
+              1
+            ],
+            [
+              "-1,-2",
+              1
+            ],
+            [
+              "-1,-3",
+              1
+            ],
+            [
+              "-1,-5",
+              1
+            ],
+            [
+              "-1,-6",
+              1
+            ],
+            [
+              "-1,1",
+              1
+            ]
+          ],
+          "renderedGridSHA256": "005724309f674771626594cb410f4770c15a23bb4103d834f46c0b366998e904",
+          "numberedCluesSHA256": "8ab112b378d1ca0434e3277151e79f09132121ab207f76f49e0735ee2a9353fa"
+        },
+        {
+          "seed": 333786090,
+          "opening": "0,0",
+          "opened": 56,
+          "renderedCells": 551,
+          "numberedCells": 29,
+          "numberedExamples": [
+            [
+              "-1,-3",
+              1
+            ],
+            [
+              "-1,5",
+              1
+            ],
+            [
+              "-2,-1",
+              1
+            ],
+            [
+              "-2,-2",
+              1
+            ],
+            [
+              "-2,6",
+              2
+            ],
+            [
+              "-3,0",
+              2
+            ]
+          ],
+          "renderedGridSHA256": "88277ef98ebc764b64ab14db11af003b1dd5db6f60bf717b059d518cb6d26c8b",
+          "numberedCluesSHA256": "3d0dbdb7cb21b3e72ac3f41fdfe62ada7bfa5630768aad503faae4714b777e62"
+        }
+      ],
+      "sameSeedReplay": {
+        "seed": 333786090,
+        "opening": "0,0",
+        "opened": 56,
+        "renderedCells": 551,
+        "numberedCells": 29,
+        "numberedExamples": [
+          [
+            "-1,-3",
+            1
+          ],
+          [
+            "-1,5",
+            1
+          ],
+          [
+            "-2,-1",
+            1
+          ],
+          [
+            "-2,-2",
+            1
+          ],
+          [
+            "-2,6",
+            2
+          ],
+          [
+            "-3,0",
+            2
+          ]
+        ],
+        "renderedGridSHA256": "88277ef98ebc764b64ab14db11af003b1dd5db6f60bf717b059d518cb6d26c8b",
+        "numberedCluesSHA256": "3d0dbdb7cb21b3e72ac3f41fdfe62ada7bfa5630768aad503faae4714b777e62"
+      },
+      "typedSeedEnter": {
+        "seed": 0,
+        "opening": "0,0",
+        "opened": 320,
+        "renderedCells": 551,
+        "numberedCells": 120,
+        "numberedExamples": [
+          [
+            "-1,-2",
+            1
+          ],
+          [
+            "-1,-3",
+            1
+          ],
+          [
+            "-1,-6",
+            1
+          ],
+          [
+            "-1,6",
+            1
+          ],
+          [
+            "-1,7",
+            1
+          ],
+          [
+            "-10,10",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "89f7160b09ac2b4f21a7cff3b878e9e4a474291c0cc09dc90c96ae4fe40178f1",
+        "numberedCluesSHA256": "ee0f5b69257f5fddb99660931619544cb8fe96fd8bf4530a910e092961529aba"
+      },
+      "unchangedSeedEnter": {
+        "seed": 0,
+        "opening": "0,0",
+        "opened": 320,
+        "renderedCells": 551,
+        "numberedCells": 120,
+        "numberedExamples": [
+          [
+            "-1,-2",
+            1
+          ],
+          [
+            "-1,-3",
+            1
+          ],
+          [
+            "-1,-6",
+            1
+          ],
+          [
+            "-1,6",
+            1
+          ],
+          [
+            "-1,7",
+            1
+          ],
+          [
+            "-10,10",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "89f7160b09ac2b4f21a7cff3b878e9e4a474291c0cc09dc90c96ae4fe40178f1",
+        "numberedCluesSHA256": "ee0f5b69257f5fddb99660931619544cb8fe96fd8bf4530a910e092961529aba"
+      },
+      "shuffle": {
+        "seed": 2606499560,
+        "opening": "0,0",
+        "opened": 202,
+        "renderedCells": 551,
+        "numberedCells": 81,
+        "numberedExamples": [
+          [
+            "-1,-4",
+            1
+          ],
+          [
+            "-1,10",
+            1
+          ],
+          [
+            "-10,12",
+            1
+          ],
+          [
+            "-11,12",
+            1
+          ],
+          [
+            "-12,12",
+            1
+          ],
+          [
+            "-13,11",
+            2
+          ]
+        ],
+        "renderedGridSHA256": "8539f01442db5421d8526b7e0bf170e66c861a3dafb717f1ad98acd0b13f54d7",
+        "numberedCluesSHA256": "2dd21e0dce929ef8ded6d67eeee79ac1fa35135d2cf3d528977e2581cf47f820"
+      }
+    },
+    "endless-cnt": {
+      "initialAndTwoNewGames": [
+        {
+          "seed": 0,
+          "opening": "720,0",
+          "opened": 7,
+          "renderedCells": 96,
+          "numberedCells": 5,
+          "numberedExamples": [
+            [
+              "576,0",
+              1
+            ],
+            [
+              "612,36",
+              1
+            ],
+            [
+              "684,36",
+              1
+            ],
+            [
+              "756,36",
+              2
+            ],
+            [
+              "792,0",
+              1
+            ]
+          ],
+          "renderedGridSHA256": "20905ea7d27b0037b954d40096c6c78721795fac23344981fad8f82f9ae0b1a5",
+          "numberedCluesSHA256": "ce169aa63b46890f8215a21c62c399e2d7f11ffdedeb830bed0375545440871b"
+        },
+        {
+          "seed": 1316206182,
+          "opening": "720,0",
+          "opened": 25,
+          "renderedCells": 96,
+          "numberedCells": 13,
+          "numberedExamples": [
+            [
+              "108,36",
+              1
+            ],
+            [
+              "180,36",
+              1
+            ],
+            [
+              "216,0",
+              1
+            ],
+            [
+              "36,108",
+              1
+            ],
+            [
+              "576,0",
+              1
+            ],
+            [
+              "612,36",
+              2
+            ]
+          ],
+          "renderedGridSHA256": "b9680e05bd4540c281083acec70270b4dba2c871b1747d8b9aa9709f686ebcd2",
+          "numberedCluesSHA256": "bf928bcaf8ca5d244c960264ef9fb1d71988f45d4d1558834245fea0cfebcb1b"
+        },
+        {
+          "seed": 2470500722,
+          "opening": "720,0",
+          "opened": 5,
+          "renderedCells": 96,
+          "numberedCells": 4,
+          "numberedExamples": [
+            [
+              "648,0",
+              1
+            ],
+            [
+              "684,36",
+              1
+            ],
+            [
+              "756,36",
+              1
+            ],
+            [
+              "792,0",
+              1
+            ]
+          ],
+          "renderedGridSHA256": "7c7fd730b663b88bb66173dc9f041620af2a412849b916306d9082fbc70b78d4",
+          "numberedCluesSHA256": "5004aad943adb5e92fb2d0a9573079455d665b0568e4d25334b66dce41c76487"
+        }
+      ],
+      "sameSeedReplay": {
+        "seed": 2470500722,
+        "opening": "720,0",
+        "opened": 5,
+        "renderedCells": 96,
+        "numberedCells": 4,
+        "numberedExamples": [
+          [
+            "648,0",
+            1
+          ],
+          [
+            "684,36",
+            1
+          ],
+          [
+            "756,36",
+            1
+          ],
+          [
+            "792,0",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "7c7fd730b663b88bb66173dc9f041620af2a412849b916306d9082fbc70b78d4",
+        "numberedCluesSHA256": "5004aad943adb5e92fb2d0a9573079455d665b0568e4d25334b66dce41c76487"
+      },
+      "typedSeedEnter": {
+        "seed": 0,
+        "opening": "720,0",
+        "opened": 7,
+        "renderedCells": 96,
+        "numberedCells": 5,
+        "numberedExamples": [
+          [
+            "576,0",
+            1
+          ],
+          [
+            "612,36",
+            1
+          ],
+          [
+            "684,36",
+            1
+          ],
+          [
+            "756,36",
+            2
+          ],
+          [
+            "792,0",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "20905ea7d27b0037b954d40096c6c78721795fac23344981fad8f82f9ae0b1a5",
+        "numberedCluesSHA256": "ce169aa63b46890f8215a21c62c399e2d7f11ffdedeb830bed0375545440871b"
+      },
+      "unchangedSeedEnter": {
+        "seed": 0,
+        "opening": "720,0",
+        "opened": 7,
+        "renderedCells": 96,
+        "numberedCells": 5,
+        "numberedExamples": [
+          [
+            "576,0",
+            1
+          ],
+          [
+            "612,36",
+            1
+          ],
+          [
+            "684,36",
+            1
+          ],
+          [
+            "756,36",
+            2
+          ],
+          [
+            "792,0",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "20905ea7d27b0037b954d40096c6c78721795fac23344981fad8f82f9ae0b1a5",
+        "numberedCluesSHA256": "ce169aa63b46890f8215a21c62c399e2d7f11ffdedeb830bed0375545440871b"
+      },
+      "shuffle": {
+        "seed": 803029785,
+        "opening": "720,0",
+        "opened": 133,
+        "renderedCells": 204,
+        "numberedCells": 55,
+        "numberedExamples": [
+          [
+            "108,396",
+            2
+          ],
+          [
+            "108,468",
+            2
+          ],
+          [
+            "144,288",
+            1
+          ],
+          [
+            "144,360",
+            2
+          ],
+          [
+            "144,432",
+            1
+          ],
+          [
+            "144,504",
+            1
+          ]
+        ],
+        "renderedGridSHA256": "191364ca78f97a1e8b62ca7ff66f0e2080ed58fca9cd44865737ea794a20e4a0",
+        "numberedCluesSHA256": "8f58140e10589252432de0d520ca43c53e103753cc4aafe9919c6dad4a69292f"
+      }
+    }
+  },
+  "demos": {
+    "c60-l3": {
+      "model": "c60",
+      "seed": 2495,
+      "opening": 28,
+      "heatmap": false,
+      "verification": "首击第 28 环。尝试 1 次。最高推理层级 L3。",
+      "progress": "13/26",
+      "renderedHeat": {
+        "all": 0,
+        "front": 0
+      },
+      "level": "L3 高斯消元",
+      "equation": "−R1 + R8 + R13 + R15 − R19 … ⇒ R5 安全，R26 安全"
+    },
+    "c240-heatmap": {
+      "model": "c240",
+      "seed": 8,
+      "opening": 18,
+      "heatmap": true,
+      "verification": "首击第 18 环。经典种子布局。",
+      "progress": "62/100",
+      "renderedHeat": {
+        "all": 29,
+        "front": 13
+      },
+      "centerRisk": "第 113 环 · 分量 6 环 · 全局耦合 · 4.67M 个合法解中 594K 次为雷 → 12.7%"
+    },
+    "cnt-unroll": {
+      "model": "nanotube",
+      "seed": 17,
+      "opening": 44,
+      "heatmap": true,
+      "verification": "首击第 44 环。尝试 1 次。最高推理层级 L1。",
+      "progress": "29/70",
+      "renderedHeat": {
+        "all": 17,
+        "front": 17
+      },
+      "vector": "(10,4)",
+      "gap": "Eg = 0 eV · 零带隙",
+      "material": "金属性",
+      "unroll": "100",
+      "guides": {
+        "seam": true,
+        "chiral": true
+      }
+    },
+    "graphene-sw3": {
+      "model": "graphene",
+      "seed": 27,
+      "opening": 21,
+      "heatmap": true,
+      "verification": "首击第 21 环。尝试 2 次。最高推理层级 L1。",
+      "progress": "26/49",
+      "renderedHeat": {
+        "all": 18,
+        "front": 18
+      },
+      "rings": "5 元 ×66 元 ×497 元 ×6"
+    }
+  },
+  "edges": {
+    "maxUint32Accepted": true,
+    "maxUint32CollisionWrapsTo": 0,
+    "zeroCollisionBecomes": 1,
+    "outOfRangeRejected": true,
+    "replayUsesActiveSeedWithDraft": true
+  },
+  "mobile320": {
+    "fits": true,
+    "disjoint": true,
+    "scrolls": false
+  },
+  "health": {
+    "console": 0,
+    "page": 0,
+    "webgl": 0,
+    "network": 0,
+    "failed": 0,
+    "code": 0,
+    "contextLost": 0,
+    "errors": []
+  }
+}
