@@ -20,7 +20,10 @@ export type Hint = DeterministicHint | ProbabilityHint
 export interface CellEvidence {
   /** Hidden variables in the component at this step. The unconstrained sea has no component. */
   readonly componentSize: number
-  /** Counts in the stated ensemble. A deterministic proof admits just one binary value. */
+  /**
+   * Counts in the stated ensemble. A deterministic proof admits just one binary value.
+   * Without a mine total, a 'component' risk given priors weights these solutions by them.
+   */
   readonly totalSolutions: bigint
   readonly mineSolutions: bigint
   readonly source: 'deterministic' | 'component' | 'coupled' | 'sea'
@@ -299,7 +302,13 @@ function fixCells(batch: Map<number, number>, targets: number[], value: number) 
   return true
 }
 
-export function computeRiskMap(graph: Graph, cells: readonly CellView[], totalMines?: number): RiskMapResult {
+/**
+ * `priors[id]` is the public mine probability of each cell, independent across cells.
+ * It applies only without `totalMines`, as on endless boards whose density is known.
+ */
+export function computeRiskMap(
+  graph: Graph, cells: readonly CellView[], totalMines?: number, priors?: readonly number[],
+): RiskMapResult {
   const board = readConstraints(graph, cells, totalMines)
   if (!board) return conflictedRisks()
   let { constraints, hidden, remaining } = board
@@ -328,7 +337,7 @@ export function computeRiskMap(graph: Graph, cells: readonly CellView[], totalMi
           return conflictedRisks()
         }
       }
-      if (!batch.size) return enumerationRiskMap(components, hidden, remaining, fixed, evidence)
+      if (!batch.size) return enumerationRiskMap(components, hidden, remaining, fixed, evidence, priors)
     }
 
     for (const part of components ?? splitFrontier(constraints)) {

@@ -3,10 +3,10 @@ import type { LocalSubgraph } from './endless'
 import { computeRiskMap } from './solver'
 
 /** Evaluate the visible position before a direct click changes any clue or flag. */
-export function optimalFrontierRisk({ graph, cells, keys }: LocalSubgraph, key: string): number | null {
+export function optimalFrontierRisk({ graph, cells, keys, priors }: LocalSubgraph, key: string): number | null {
   const id = keys.indexOf(key)
   if (cells[id]?.state !== 'hidden' || !graph[id].some(n => cells[n].state === 'revealed')) return null
-  const { cellRisks, cellEvidence, hasConflict } = computeRiskMap(graph, cells)
+  const { cellRisks, cellEvidence, hasConflict } = computeRiskMap(graph, cells, undefined, priors)
   const risk = cellRisks.get(id)
   if (hasConflict || cellEvidence.get(id)?.source !== 'component' || risk === undefined || risk === 0 || risk === 1) return null
   for (const other of cellRisks.values()) {
@@ -39,7 +39,8 @@ export function coordinateHash(seed: number, q: number, r: number) {
 // Missing revealed neighbors cannot change that clue's constraint.
 export function compactSubgraph(
   keys: string[], neighbors: (key: string) => readonly string[], view: (key: string) => CellView,
-) {
+  density?: (key: string) => number,
+): LocalSubgraph {
   const indices = new Map(keys.map((key, i) => [key, i]))
   const graph = keys.map(key => {
     const row: number[] = []
@@ -49,5 +50,5 @@ export function compactSubgraph(
     }
     return row
   })
-  return { keys, graph, cells: keys.map(view) }
+  return { keys, graph, cells: keys.map(view), ...(density && { priors: keys.map(density) }) }
 }

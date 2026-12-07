@@ -55,9 +55,12 @@ interface Models {
   solutions: number
   ways: number[]         // ways[k] counts assignments containing k mines.
   mined: number[][]      // mined[v][k] counts those also containing mine v.
+  /** With per-cell priors: sum of Π p or (1 − p) over solutions, and the part where v is a mine. */
+  weight?: number
+  minedWeight?: number[]
 }
 
-function enumerate({ clues, variables }: Component): Models | { truncated: true } {
+function enumerate({ clues, variables }: Component, priors?: readonly number[]): Models | { truncated: true } {
   if (variables.length > VARIABLE_LIMIT) return { truncated: true }
   const incidence = new Map(variables.map(id => [id, [] as number[]]))
   clues.forEach((c, i) => c.unknown.forEach(id => incidence.get(id)!.push(i)))
@@ -67,16 +70,22 @@ function enumerate({ clues, variables }: Component): Models | { truncated: true 
   const ways = Array<number>(order.length + 1).fill(0)
   const mined = order.map(() => Array<number>(ways.length).fill(0))
   const assignment = new Uint8Array(order.length)
-  let solutions = 0
+  const prior = priors && order.map(id => priors[id])
+  const minedWeight = prior && order.map(() => 0)
+  let solutions = 0, weight = 0
 
   // A false return unwinds the entire component on the first solution over the limit.
-  function search(depth: number, count: number): boolean {
+  function search(depth: number, count: number, w: number): boolean {
     if (depth === order.length) {
       if (solutions === SOLUTION_LIMIT) return false
       solutions++
       ways[count]++
+      weight += w
       for (let v = 0; v < order.length; v++) {
-        if (assignment[v]) mined[v][count]++
+        if (assignment[v]) {
+          mined[v][count]++
+          if (minedWeight) minedWeight[v] += w
+        }
       }
       return true
     }
@@ -88,15 +97,16 @@ function enumerate({ clues, variables }: Component): Models | { truncated: true 
         needed[i] -= value
         if (needed[i] < 0 || needed[i] > slots[i]) possible = false
       }
-      if (possible && !search(depth + 1, count + value)) return false
+      const factor = prior ? (value ? prior[depth] : 1 - prior[depth]) : 1
+      if (possible && !search(depth + 1, count + value, w * factor)) return false
       for (const i of touched[depth]) needed[i] += value
     }
     for (const i of touched[depth]) slots[i]++
     return true
   }
 
-  return search(0, 0)
-    ? { truncated: false, variables: order, solutions, ways, mined }
+  return search(0, 0, 1)
+    ? { truncated: false, variables: order, solutions, ways, mined, ...(minedWeight && { weight, minedWeight }) }
     : { truncated: true }
 }
 
@@ -255,7 +265,7 @@ export function conflictedRisks(truncatedComponents = 0): RiskMapResult {
 
 export function enumerationRiskMap(
   components: Component[], hidden: number[], remaining: number | undefined, cellRisks: Map<number, number>,
-  cellEvidence: Map<number, CellEvidence> = new Map(),
+  cellEvidence: Map<number, CellEvidence> = new Map(), priors?: readonly number[],
 ): RiskMapResult {
   function record(id: number, evidence: CellEvidence) {
     cellEvidence.set(id, evidence)
@@ -288,7 +298,7 @@ export function enumerationRiskMap(
   let truncatedComponents = 0, truncatedMin = 0, truncatedMax = 0
   let impossible = false
   for (const part of components) {
-    const model = enumerate(part)
+    const model = enumerate(part, remaining === undefined ? priors : undefined)
     if (model.truncated) {
       truncatedComponents++
       // Each clue bounds the component total even when its assignments cannot be counted.
@@ -337,8 +347,15 @@ export function enumerationRiskMap(
         // With a total but uncertain outside weights, publish a local fraction only
         // if it holds at every supported mine count. Products fit SOLUTION_LIMIT².
         if (remaining !== undefined && !model.ways.every((ways, k) => mined[k] * model.ways[first] === mined[first] * ways)) return
+        const mineSolutions = mined.reduce((sum, count) => sum + count, 0)
         record(id, { source: 'component', componentSize: model.variables.length,
-          mineSolutions: BigInt(mined.reduce((sum, count) => sum + count, 0)), totalSolutions: BigInt(model.solutions) })
+          mineSolutions: BigInt(mineSolutions), totalSolutions: BigInt(model.solutions) })
+        // Without a mine total, independent cells with prior p weight each solution by
+        // Π p or (1 − p). Equal counting would assume p = ½ and overrate many-mine layouts.
+        if (model.minedWeight && model.weight && mineSolutions > 0 && mineSolutions < model.solutions) {
+          const risk = model.minedWeight[i] / model.weight
+          if (risk > 0 && risk < 1) cellRisks.set(id, risk)
+        }
       })
     }
   }

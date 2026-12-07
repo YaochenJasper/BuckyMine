@@ -30,6 +30,12 @@ export function grapheneDensity(d: number) {
   return Math.min(0.21, (15 + Math.floor(d / 12)) / 100)
 }
 
+/** The public prior of a mine at (q, r). The opening ring and its neighbors are always safe. */
+export function grapheneMinePrior(q: number, r: number) {
+  const d = distance(q, r)
+  return d > 1 ? grapheneDensity(d) : 0
+}
+
 export function grapheneMine(seed: number, q: number, r: number) {
   const d = distance(q, r)
   return d > 1 && coordinateHash(seed, q, r) < grapheneDensity(d)
@@ -213,6 +219,6 @@ export class EndlessGraphene implements EndlessBoard {
         if (this.state(neighbor) < revealed) keys.add(neighbor)
       }
     }
-    return compactSubgraph([...keys], grapheneNeighbors, key => this.view(key))
+    return compactSubgraph([...keys], grapheneNeighbors, key => this.view(key), key => grapheneMinePrior(...coordinates(key)))
   }
 }

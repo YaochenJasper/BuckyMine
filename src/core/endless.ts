@@ -5,6 +5,8 @@ export interface LocalSubgraph {
   keys: string[]
   graph: Graph
   cells: CellView[]
+  /** Public mine density at each key, from the board's density schedule. */
+  priors?: number[]
 }
 
 export interface ShieldEvent {
