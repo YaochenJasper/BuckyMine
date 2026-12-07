@@ -30,7 +30,7 @@ export class EndlessSession {
   }
 
   riskMap() {
-    return this.risks ??= computeRiskMap(this.local.graph, this.local.cells, undefined)
+    return this.risks ??= computeRiskMap(this.local.graph, this.local.cells, undefined, this.local.priors)
   }
 
   riskColors(map: RiskMapResult) {

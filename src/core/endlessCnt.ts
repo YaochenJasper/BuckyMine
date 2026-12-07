@@ -65,6 +65,11 @@ export class EndlessCnt implements EndlessBoard {
       .filter(([, h]) => h >= 0)
   }
 
+  /** The public prior of a mine at (u, v), matching the draw in isMine. */
+  private minePrior(u: number, v: number) {
+    return this.protectedKeys.has(this.lattice.key(u, v)) ? 0 : densityAt(this.lattice.height(v))
+  }
+
   private isMine(u: number, v: number) {
     return !this.protectedKeys.has(this.lattice.key(u, v))
       && coordinateHash(this.seed, u, v) < densityAt(this.lattice.height(v))
@@ -246,6 +251,9 @@ export class EndlessCnt implements EndlessBoard {
       if (site) return site.neighbors
       const [u, v] = k.split(',').map(Number)
       return this.neighborPoints(u, v).map(([a, b]) => this.lattice.key(a, b))
-    }, k => this.view(k))
+    }, k => this.view(k), k => {
+      const [u, v] = k.split(',').map(Number)
+      return this.minePrior(u, v)
+    })
   }
 }

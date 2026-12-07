@@ -1655,6 +1655,45 @@ describe('exact solution counts for heat-map evidence', () => {
     expect(optimalFrontierRisk(local, '29')).toBeNull()
   })
 
+  it('weights endless local solutions by the public mine density instead of counting them equally', () => {
+    // A = 1 over {0,1,2}; B = 1 over {2,3}. Layouts: {2} with one mine, {0,3} or {1,3} with two.
+    const local = { ...evidenceFixture(4, [[1, [0, 1, 2]], [1, [2, 3]]]), priors: [0.15, 0.15, 0.15, 0.15, 0, 0] }
+    const equal = computeRiskMap(local.graph, local.cells)
+    expect([0, 1, 2, 3].map(id => equal.cellRisks.get(id))).toEqual([1 / 3, 1 / 3, 1 / 3, 2 / 3])
+    const odds = 0.15 / 0.85, total = odds + 2 * odds ** 2
+    const weighted = computeRiskMap(local.graph, local.cells, undefined, local.priors)
+    expect(weighted.cellRisks.get(0)).toBeCloseTo(odds ** 2 / total, 12)
+    expect(weighted.cellRisks.get(2)).toBeCloseTo(odds / total, 12)
+    expect(weighted.cellRisks.get(3)).toBeCloseTo(2 * odds ** 2 / total, 12)
+    // The shared ring is the riskiest (74%), so equal counting must not make it a protected minimum.
+    expect(weighted.cellRisks.get(2)).toBeGreaterThan(0.7)
+    expect(optimalFrontierRisk({ ...local, priors: undefined }, '2')).toBe(1 / 3)
+    expect(optimalFrontierRisk(local, '2')).toBeNull()
+    expect(optimalFrontierRisk(local, '0')).toBeCloseTo(odds ** 2 / total, 12)
+    // Counts stay unweighted evidence; a finite mine total ignores priors.
+    expect(weighted.cellEvidence.get(2)).toEqual({ source: 'component', componentSize: 4, mineSolutions: 1n, totalSolutions: 3n })
+    expect(computeRiskMap(local.graph, local.cells, 2, local.priors).cellRisks.get(2))
+      .toBe(computeRiskMap(local.graph, local.cells, 2).cellRisks.get(2))
+  })
+
+  it('gives endless boards the density prior of every key in the local subgraph', () => {
+    const graphene = new EndlessGraphene(559)
+    graphene.reveal(graphene.opening)
+    const local = graphene.extractLocalSubgraph()
+    expect(local.priors).toHaveLength(local.keys.length)
+    local.keys.forEach((key, i) => {
+      const [q, r] = key.split(',').map(Number)
+      const d = Math.max(Math.abs(q), Math.abs(r), Math.abs(q + r))
+      expect(local.priors![i]).toBe(d > 1 ? grapheneDensity(d) : 0)
+    })
+    const tube = new EndlessCnt(46)
+    tube.reveal(tube.opening)
+    const cnt = tube.extractLocalSubgraph()
+    expect(cnt.priors).toHaveLength(cnt.keys.length)
+    expect(cnt.priors![cnt.keys.indexOf(tube.opening)]).toBe(0)
+    expect(cnt.priors!.filter(p => p > 0).every(p => p >= 0.15 && p <= 0.23)).toBe(true)
+  })
+
   it('rejects a proven mine and hidden cells outside a numbered frontier', () => {
     const local = evidenceFixture(2, [[1, [0]]])
     expect(optimalFrontierRisk(local, '0')).toBeNull()
@@ -1665,16 +1704,17 @@ describe('exact solution counts for heat-map evidence', () => {
   })
 })
 
+// Risks weight each local solution by the public density prior (15% near the opening).
 const shieldWorlds = [
-  { world: 'graphene', create: () => new EndlessGraphene(43), low: '-1,2', safeTie: '-1,-2', high: '2,0',
-    p: 0.1, highRisk: 0.3, remoteClue: '53,-4', remoteMine: '54,-4', remoteSafe: '53,-3' },
-  { world: 'growing nanotube', create: () => new EndlessCnt(12), low: '36,36', safeTie: '612,36', high: '720,72',
-    p: 0.25, highRisk: 0.5, remoteClue: '288,0', remoteMine: '360,0', remoteSafe: '252,36' },
+  { world: 'graphene', create: () => new EndlessGraphene(559), low: '0,-3', safeTie: '0,2', high: '2,0',
+    p: 29 / 126, highRisk: 0.5, remoteClue: '40,-2', remoteMine: '40,-1', remoteSafe: '41,-2' },
+  { world: 'growing nanotube', create: () => new EndlessCnt(46), low: '0,0', safeTie: '576,0', high: '720,72',
+    p: 0.13303769401330376, highRisk: 0.8869179600886917, remoteClue: '216,0', remoteMine: '180,36', remoteSafe: '288,0' },
 ]
 
 function riskBeforeShield(board: EndlessBoard) {
-  const { graph, cells, keys } = board.extractLocalSubgraph()
-  const result = computeRiskMap(graph, cells)
+  const { graph, cells, keys, priors } = board.extractLocalSubgraph()
+  const result = computeRiskMap(graph, cells, undefined, priors)
   expect(result.hasConflict).toBe(false)
   return new Map([...result.cellRisks].map(([id, risk]) => [keys[id], risk]))
 }
@@ -1688,16 +1728,17 @@ describe.each(shieldWorlds)('$world optimal exploration shield', fixture => {
 
   it('auto-flags a mined tie for the minimum while preserving the reveal count and active phase', () => {
     const b = opened(), before = b.revealedCount, risks = riskBeforeShield(b)
-    expect(Math.min(...risks.values())).toBe(fixture.p)
-    expect(risks.get(fixture.low)).toBe(fixture.p)
-    expect(risks.get(fixture.safeTie)).toBe(fixture.p)
+    expect(Math.min(...risks.values())).toBeCloseTo(fixture.p, 12)
+    expect(risks.get(fixture.low)).toBeCloseTo(fixture.p, 12)
+    expect(risks.get(fixture.safeTie)).toBeCloseTo(fixture.p, 12)
     expect(b.reveal(fixture.low)).toBe(true)
     expect(b.status).toBe('playing')
     expect(b.explosionKey).toBeNull()
     expect(b.revealedCount).toBe(before)
     expect(b.view(fixture.low)).toEqual({ state: 'flagged' })
     expect(b.shieldCount).toBe(1)
-    expect(b.lastShield).toEqual({ key: fixture.low, risk: fixture.p })
+    expect(b.lastShield?.key).toBe(fixture.low)
+    expect(b.lastShield?.risk).toBeCloseTo(fixture.p, 12)
     expect(b.reveal(fixture.low)).toBe(false)
     expect(b.shieldCount).toBe(1)
     expect(b.lastShield).toBeNull()
@@ -1717,7 +1758,7 @@ describe.each(shieldWorlds)('$world optimal exploration shield', fixture => {
     expect(b.toggleFlag(fixture.remoteMine)).toBe(true)
     const risks = riskBeforeShield(b)
     expect(risks.get(fixture.remoteSafe)).toBe(0)
-    expect(risks.get(fixture.low)).toBe(fixture.p)
+    expect(risks.get(fixture.low)).toBeCloseTo(fixture.p, 12)
     expect(b.reveal(fixture.low)).toBe(true)
     expect(b.status).toBe('lost')
     expect(b.explosionKey).toBe(fixture.low)
@@ -1726,8 +1767,8 @@ describe.each(shieldWorlds)('$world optimal exploration shield', fixture => {
 
   it('detonates a higher-risk frontier mine when all exact risks are positive', () => {
     const b = opened(), risks = riskBeforeShield(b)
-    expect(Math.min(...risks.values())).toBe(fixture.p)
-    expect(risks.get(fixture.high)).toBe(fixture.highRisk)
+    expect(Math.min(...risks.values())).toBeCloseTo(fixture.p, 12)
+    expect(risks.get(fixture.high)).toBeCloseTo(fixture.highRisk, 12)
     expect(b.reveal(fixture.high)).toBe(true)
     expect(b.explosionKey).toBe(fixture.high)
     expect(b.shieldCount).toBe(0)
